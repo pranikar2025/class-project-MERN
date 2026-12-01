@@ -34,6 +34,20 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+      if(error.message==="validationerror"){
+        res.status(400).json({
+            success:false,
+            message:"data not stored",
+            data: error.message
+        })
+      }
+      if(error.code===11000){
+        res.status(409).json({
+            success:false,
+            message:"data is not defined",
+            data:error.code
+        })
+      }
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
@@ -41,9 +55,5 @@ const registerUser = async(req, res) =>{
         })
     }
 }
-
-
-
-
 
 module.exports = {registerUser}

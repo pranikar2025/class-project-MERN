@@ -1,8 +1,5 @@
-
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
-
-// REGISTER USER
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body;
@@ -69,9 +66,6 @@ const registerUser = async (req, res) => {
         });
     }
 };
-
-
-// LOGIN USER
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -83,7 +77,7 @@ const loginUser = async (req, res) => {
             });
         }
 
-        const existinguser = await User.findOne({ email });
+        const existinguser = await  User.findOne({ email });
 
         if (!existinguser) {
             return res.status(404).json({
@@ -124,9 +118,6 @@ const loginUser = async (req, res) => {
         });
     }
 };
-
-
-// GET ALL USERS
 const getusers = async (req, res) => {
     try {
         const users = await User.find().select("-password");
@@ -146,10 +137,4 @@ const getusers = async (req, res) => {
         });
     }
 };
-
-
-module.exports = {
-    registerUser,
-    loginUser,
-    getusers
-};
+module.exports = {registerUser,loginUser,getusers};

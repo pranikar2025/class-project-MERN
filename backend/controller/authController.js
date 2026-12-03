@@ -60,11 +60,7 @@ const registerUser = async (req, res) => {
             });
         }
 
-        return res.status(500).json({
-            success: false,
-            message: "Registration failed",
-            error: error.message
-        });
+       next(error);
     }
 };
 const loginUser = async (req, res) => {
@@ -117,12 +113,6 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Login Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Login failed",
-            error: error.message
-        });
+        next(error);
     }
 };

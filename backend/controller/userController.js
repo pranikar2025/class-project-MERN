@@ -1,8 +1,13 @@
+
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
-const JWT =require("jsonwebtoken");
+const JWT = require("jsonwebtoken");
+
+// REGISTER USER
 const registerUser = async (req, res) => {
     try {
+        console.log("Received body:", req.body);
+
         const { name, email, password, age } = req.body;
 
         if (!name || !email || !password || age === undefined || age === null) {
@@ -67,6 +72,8 @@ const registerUser = async (req, res) => {
         });
     }
 };
+
+// LOGIN USER
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -78,7 +85,7 @@ const loginUser = async (req, res) => {
             });
         }
 
-        const existinguser = await  User.findOne({ email });
+        const existinguser = await User.findOne({ email });
 
         if (!existinguser) {
             return res.status(404).json({
@@ -98,17 +105,22 @@ const loginUser = async (req, res) => {
                 message: "Incorrect password"
             });
         }
-   const token = JWT.sign({
-   id: existinguser._id,
-    role:"user"
-          },process.env.JWT_SECRET,{
-         expiresIn:process.env.JWT_EXPIRES 
-            })
- console.log(token)
+
+        const token = JWT.sign(
+            {
+                id: existinguser._id,
+                role: existinguser.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: process.env.JWT_EXPIRES
+            }
+        );
+
         return res.status(200).json({
             success: true,
             message: "Login successful",
-            token:token,
+            token: token,
             data: {
                 name: existinguser.name,
                 email: existinguser.email,
@@ -126,6 +138,8 @@ const loginUser = async (req, res) => {
         });
     }
 };
+
+// GET ALL USERS
 const getusers = async (req, res) => {
     try {
         const users = await User.find().select("-password");
@@ -145,4 +159,10 @@ const getusers = async (req, res) => {
         });
     }
 };
-module.exports = {registerUser,loginUser,getusers};
+
+// EXPORT FUNCTIONS
+module.exports = {
+    registerUser,
+    loginUser,
+    getusers
+};

@@ -12,12 +12,12 @@ const registerUser = async (req, res) => {
             });
         }
 
-        const existinguser = await User.findOne({ email });
+        const existinguser= await User.findOne({ email });
 
         if (existinguser) {
             return res.status(409).json({
                 success: false,
-                message: "User already exists"
+                message:"User already exists"
             });
         }
 

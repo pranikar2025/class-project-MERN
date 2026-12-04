@@ -20,7 +20,7 @@ router.post("/login", loginUser);
 
 // GET ALL USERS (ADMIN ONLY)
 router.get(
-    "/getUsers",
+    "/getUsers".
     authmiddleware,
     authorizedrole("admin"),
     getusers

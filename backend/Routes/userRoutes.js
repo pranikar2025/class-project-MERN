@@ -22,7 +22,7 @@ router.post("/login", loginUser);
 router.get(
     "/getUsers".
     authmiddleware,
-    authorizedrole("admin"),
+    authorizedrole("User admin"),
     getusers
 );
 

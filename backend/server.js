@@ -1,44 +1,56 @@
 
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
-const authRoutes=require("./Routes/authRoutes");
 const connectDB = require("./config/db");
-const userRoutes = require("./Routes/userRoutes");
-const {errormiddleware}=require("./middleware/errorhandlingmiddleware");
+const dotenv = require("dotenv");
+const errormiddleware = require("./middleware/errorhandlingmiddleware");
 
-// Create Express application FIRST
+dotenv.config();
+
+// Create Express application
 const app = express();
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// Connect MongoDB
+connectDB();
 
-// API Routes
-app.use("/api/users", userRoutes);
-app.use("/api/auth",authRoutes);
-app.use(errormiddleware);
-// Test route
-app.get("/", (req, res) => {
-    res.send("Truck Broker Backend is running");
-});
+// Allowed frontend origins
+const allowedorigins = [
+    "http://localhost:5173"
+];
 
-// Port
-const PORT = process.env.PORT || 5001;
+// CORS configuration
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin) {
+            return callback(null, true);
+        }
 
-// Start server
-const startServer = async () => {
-    try {
-        await connectDB();
-
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-
-    } catch (error) {
-        console.log("Server startup failed:", error.message);
-    }
+        if (allowedorigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 };
 
-startServer();
+// Middlewares
+app.use(cors(corsOptions));
+app.use(express.json());
+
+// Import routes
+const userRoutes = require("./Routes/userRoutes");
+const authRoutes = require("./Routes/authRoutes");
+
+// API routes
+app.use("/api/users", userRoutes);
+app.use("/api/auth", authRoutes);
+
+// Error middleware (must come after routes)
+app.use(errormiddleware);
+
+// Start server
+app.listen(5001, () => {
+    console.log("Server is running on port 5001");
+});

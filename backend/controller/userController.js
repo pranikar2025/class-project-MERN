@@ -145,12 +145,53 @@ const getuserbyId = async (req, res) => {
         });
     }
 };
-
+const updateuserprofile = async(req,res,next)=>{
+    try{
+        const{id,name,email,age}=req.body;
+        const update={}
+        if(id===undefined){
+            return res.status(400).json({
+                success:false,
+                message:"needed to updated"
+            })
+        }
+        if(name!==undefined) update.name=name;
+        if(email!==undefined) update.email=email;
+        if(age!==undefined) update.age=age;
+        if(Object.keys(update).length==0){
+            return res.status(400).json({
+                success:false,
+                message:"no new update to updated"
+            })
+        }
+        const updateduser=await  User.findByIdAndUpdate(
+            registerUser.user.id,
+            update,{
+                new :true,
+                runValidators:true
+            }
+        ).select ("-password")
+        if(!updateduser){
+            return res.status(404).json({
+                success:false,
+                message:"no user id founded"
+            })
+        }
+        res.status(200).json({
+            success:false,
+            message:"data updated",
+            data:updateduser
+        })
+    }
+    catch(error){
+        next(error);
+    }
+}
 
 // EXPORT ALL FUNCTIONS
 module.exports = {
     registerUser,
     loginUser,
     getusers,
-    getuserbyId
+    getuserbyId,updateuserprofile
 };

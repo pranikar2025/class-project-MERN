@@ -6,7 +6,8 @@ const {
     registerUser,
     loginUser,
     getusers,
-    getuserbyId
+    getuserbyId,
+    updateuserprofile
 } = require("../controller/userController");
 
 const authmiddleware = require("../middleware/authmiddleware");
@@ -18,11 +19,11 @@ router.post("/register", registerUser);
 // LOGIN
 router.post("/login", loginUser);
 
-// GET ALL USERS (ADMIN ONLY)
+// GET ALL USERS
 router.get(
-    "/getUsers".
+    "/getUsers",
     authmiddleware,
-    authorizedrole("User admin"),
+    authorizedrole("admin"),
     getusers
 );
 
@@ -33,5 +34,11 @@ router.get(
     getuserbyId
 );
 
-module.exports = router;
+// UPDATE USER PROFILE
+router.patch(
+    "/updateuserprofile",
+    authmiddleware,
+    updateuserprofile
+);
 
+module.exports = router;

@@ -1,56 +1,43 @@
 
 const express = require("express");
 const cors = require("cors");
+require("dotenv").config();
+
 const connectDB = require("./config/db");
-const dotenv = require("dotenv");
-const errormiddleware = require("./middleware/errorhandlingmiddleware");
-
-dotenv.config();
-
-// Create Express application
+const userRoutes = require("./Routes/userRoutes");
+const limiter=require("./middleware/ratelimitmiddleware");
 const app = express();
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "http://localhost:5174"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
 
-// Connect MongoDB
-connectDB();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+// Routes
+app.use("/api/users", userRoutes);
+app.use(limiter);
 
-// Allowed frontend origins
-const allowedorigins = [
-    "http://localhost:5173"
-];
+app.get("/", (req, res) => {
+    res.send("Backend is running");
+});
 
-// CORS configuration
-const corsOptions = {
-    origin: function (origin, callback) {
-        if (!origin) {
-            return callback(null, true);
-        }
+const PORT = process.env.PORT || 5001;
 
-        if (allowedorigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error("Not allowed by CORS"));
-        }
-    },
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.log("Server startup failed:", error.message);
+    }
 };
 
-// Middlewares
-app.use(cors(corsOptions));
-app.use(express.json());
-
-// Import routes
-const userRoutes = require("./Routes/userRoutes");
-const authRoutes = require("./Routes/authRoutes");
-
-// API routes
-app.use("/api/users", userRoutes);
-app.use("/api/auth", authRoutes);
-
-// Error middleware (must come after routes)
-app.use(errormiddleware);
-
-// Start server
-app.listen(5001, () => {
-    console.log("Server is running on port 5001");
-});
+startServer();

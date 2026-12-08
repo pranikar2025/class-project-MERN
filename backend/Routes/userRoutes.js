@@ -41,7 +41,7 @@ router.patch(
     updateuserprofile
 );
 
-module.exports = router;*/
+module.exports = router;
 const express = require("express")
 const router = express.Router();
 
@@ -78,4 +78,67 @@ router.get(
 );
 
 
-module.exports = router
+module.exports = router*/
+
+const express = require("express");
+const router = express.Router();
+
+// Import authentication controller
+const { loginUser } = require("../controller/authController");
+
+// Import user controller
+const {
+    getusers,
+    getuserbyId,
+    updateuserprofile,
+    uploadProfilePhoto,
+    getProfilePhoto
+} = require("../controller/userController");
+
+// Import middleware
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/rolemiddleware");
+const upload = require("../middleware/uploadmiddleware");
+
+// LOGIN
+router.post("/login", loginUser);
+
+// GET ALL USERS
+router.get(
+    "/getusers",
+    authmiddleware,
+    authorizedrole("admin"),
+    getusers
+);
+
+// GET LOGGED-IN USER
+router.get(
+    "/getuserbyid",
+    authmiddleware,
+    getuserbyId
+);
+
+// UPDATE USER
+router.patch(
+    "/updateuser",
+    authmiddleware,
+    authorizedrole("admin"),
+    updateuserprofile
+);
+
+// UPLOAD PROFILE PHOTO
+router.post(
+    "/upload-profile-photo",
+    authmiddleware,
+    upload.single("profilePhoto"),
+    uploadProfilePhoto
+);
+
+// GET PROFILE PHOTO
+router.get(
+    "/get-profile-photo",
+    authmiddleware,
+    getProfilePhoto
+);
+
+module.exports = router;

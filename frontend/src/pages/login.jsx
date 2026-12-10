@@ -38,9 +38,11 @@ function Login() {
                 // Store token for protected routes
                 localStorage.setItem("token", response.data.token);
 
-                navigate("/dashboard", {
+                // Navigate to Task Management
+                navigate("/tasks", {
                     state: response.data.data
                 });
+
             } else {
                 alert(response.data.message || "Login failed");
             }

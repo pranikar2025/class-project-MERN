@@ -93,20 +93,22 @@ function Register() {
         console.log("Sending data:", data);
 
         try {
-            const response = await API.post("/register", data);
+            const response = await API.post(
+                "/api/users/register",
+                data
+            );
 
             console.log("Backend response:", response.data);
 
             if (response.data.success === true) {
                 alert("Registration successful!");
-                navigate("/");
+                navigate("/tasks");
             } else {
                 alert(response.data.message || "Registration failed");
             }
 
         } catch (error) {
             console.log("Full error:", error);
-
             console.log("Status:", error.response?.status);
 
             console.log(
@@ -144,7 +146,7 @@ function Register() {
                     type="text"
                     placeholder="Enter your name"
                     {...register("name")}
-                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl"
+                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl outline-none focus:ring-2 focus:ring-white"
                 />
 
                 <p className="text-red-600 text-sm">
@@ -156,7 +158,7 @@ function Register() {
                     type="email"
                     placeholder="Enter your email"
                     {...register("email")}
-                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl"
+                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl outline-none focus:ring-2 focus:ring-white"
                 />
 
                 <p className="text-red-600 text-sm">
@@ -168,7 +170,7 @@ function Register() {
                     type="password"
                     placeholder="Enter your password"
                     {...register("password")}
-                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl"
+                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl outline-none focus:ring-2 focus:ring-white"
                 />
 
                 <p className="text-red-600 text-sm">
@@ -182,7 +184,7 @@ function Register() {
                     {...register("age", {
                         valueAsNumber: true
                     })}
-                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl"
+                    className="w-72 px-4 py-3 bg-white/20 border border-white/40 rounded-3xl outline-none focus:ring-2 focus:ring-white"
                 />
 
                 <p className="text-red-600 text-sm">
@@ -192,7 +194,7 @@ function Register() {
                 {/* SUBMIT */}
                 <button
                     type="submit"
-                    className="w-32 py-3 bg-white/30 border border-white/50 rounded-3xl font-semibold shadow-lg"
+                    className="w-32 py-3 bg-white/30 border border-white/50 rounded-3xl font-semibold shadow-lg transition hover:bg-white/50"
                 >
                     Submit
                 </button>
@@ -203,3 +205,4 @@ function Register() {
 }
 
 export default Register;
+

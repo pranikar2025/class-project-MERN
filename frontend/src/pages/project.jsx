@@ -1,8 +1,11 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 
 function Projects() {
+    const navigate = useNavigate();
+
     const [projects, setProjects] = useState([]);
     const [search, setSearch] = useState("");
     const [showForm, setShowForm] = useState(false);
@@ -20,6 +23,7 @@ function Projects() {
         }
     });
 
+    // GET ALL PROJECTS
     const fetchProjects = async () => {
         try {
             const response = await API.get(
@@ -38,6 +42,7 @@ function Projects() {
         fetchProjects();
     }, []);
 
+    // HANDLE FORM INPUT
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -45,6 +50,7 @@ function Projects() {
         });
     };
 
+    // CREATE OR UPDATE PROJECT
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -55,6 +61,7 @@ function Projects() {
                     formData,
                     getConfig()
                 );
+
                 alert("Project updated successfully");
             } else {
                 await API.post(
@@ -62,6 +69,7 @@ function Projects() {
                     formData,
                     getConfig()
                 );
+
                 alert("Project created successfully");
             }
 
@@ -73,6 +81,7 @@ function Projects() {
 
             setEditId(null);
             setShowForm(false);
+
             fetchProjects();
 
         } catch (error) {
@@ -81,6 +90,7 @@ function Projects() {
         }
     };
 
+    // EDIT PROJECT
     const handleEdit = (project) => {
         setFormData({
             projectName: project.projectName,
@@ -92,6 +102,7 @@ function Projects() {
         setShowForm(true);
     };
 
+    // DELETE PROJECT
     const handleDelete = async (id) => {
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this project?"
@@ -114,6 +125,12 @@ function Projects() {
         }
     };
 
+    // OPEN SELECTED PROJECT
+    const handleProjectClick = (projectId) => {
+        navigate(`/project/${projectId}`);
+    };
+
+    // SEARCH PROJECTS
     const filteredProjects = projects.filter((project) =>
         project.projectName.toLowerCase().includes(search.toLowerCase())
     );
@@ -136,6 +153,7 @@ function Projects() {
                                 description: "",
                                 status: "Pending"
                             });
+
                             setEditId(null);
                             setShowForm(true);
                         }}
@@ -161,12 +179,15 @@ function Projects() {
                 {filteredProjects.length === 0 ? (
 
                     <div className="bg-white rounded-2xl p-12 text-center shadow-sm">
+
                         <h2 className="text-xl font-semibold text-[#49375f]">
                             No Projects Found
                         </h2>
+
                         <p className="text-gray-500 mt-2">
                             Add a project to get started.
                         </p>
+
                     </div>
 
                 ) : (
@@ -177,7 +198,15 @@ function Projects() {
 
                             <div
                                 key={project._id}
-                                className="bg-white rounded-2xl p-6 shadow-sm border border-[#eee7f6] hover:shadow-lg transition"
+                                onClick={() => handleProjectClick(project._id)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        handleProjectClick(project._id);
+                                    }
+                                }}
+                                role="button"
+                                tabIndex={0}
+                                className="bg-white rounded-2xl p-6 shadow-sm border border-[#eee7f6] hover:shadow-lg hover:-translate-y-1 transition cursor-pointer"
                             >
 
                                 <div className="flex justify-between items-start gap-3 mb-4">
@@ -198,21 +227,31 @@ function Projects() {
 
                                 </div>
 
-                                <p className="text-gray-600 min-h-16 mb-6">
+                                <p className="text-gray-600 min-h-16 mb-4">
                                     {project.description}
+                                </p>
+
+                                <p className="text-sm text-[#7546d8] font-semibold mb-5">
+                                    View project tasks →
                                 </p>
 
                                 <div className="flex justify-end gap-3 border-t border-[#eee7f6] pt-4">
 
                                     <button
-                                        onClick={() => handleEdit(project)}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleEdit(project);
+                                        }}
                                         className="text-[#7546d8] hover:text-[#5030a0] font-semibold"
                                     >
                                         Edit
                                     </button>
 
                                     <button
-                                        onClick={() => handleDelete(project._id)}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleDelete(project._id);
+                                        }}
                                         className="text-[#e45e67] hover:text-[#bd3540] font-semibold"
                                     >
                                         Delete
@@ -328,4 +367,3 @@ function Projects() {
 }
 
 export default Projects;
-

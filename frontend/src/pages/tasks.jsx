@@ -37,7 +37,7 @@ function Tasks() {
                 }
             });
 
-            setTasks(response.data.tasks || []);
+            setTasks(response.data.data || []);
             setMessage("");
 
         } catch (error) {

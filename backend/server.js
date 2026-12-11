@@ -42,16 +42,19 @@ const startServer = async () => {
 
 startServer();*/
 
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
+
 const userRoutes = require("./Routes/userRoutes");
 const taskRoutes = require("./Routes/taskRoutes");
-const limiter = require("./middleware/ratelimitmiddleware");
 const projectRoutes = require("./Routes/projectRoutes");
+const teamRoutes = require("./Routes/teamRoutes");
+
+const limiter = require("./middleware/ratelimitmiddleware");
+
 const app = express();
 
 // CORS
@@ -75,6 +78,8 @@ app.use(limiter);
 app.use("/api/users", userRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/team", teamRoutes);
+
 // Home Route
 app.get("/", (req, res) => {
     res.send("Backend is running");

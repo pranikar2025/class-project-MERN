@@ -57,12 +57,6 @@ export default App;
 
 
 
-
-
-
-
-
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./pages/login";
@@ -74,35 +68,40 @@ import Dashboard from "./pages/Dashboard";
 import Calender from "./pages/Calender";
 import Settings from "./pages/Settings";
 import Register from "./pages/Register";
-
-// Admin imports
+import AdminLogin from "./pages/adminlogin";
 import AdminDashboard from "./pages/Admin/dashboard";
 import AdminSettings from "./pages/Admin/settings";
 import AdminuserDetail from "./pages/Admin/userDetail";
 import AdminLayout from "./pages/Admin/adminlayout";
 
 function App() {
-  return ( 
-     <BrowserRouter>
-      <Routes>
-        <Route path='/login' element={<Login/>} />
-        <Route path='/projects' element={<Projects/>}/>
-        <Route path = '/tasks' element={<Tasks/>}/>
-        <Route path='/Team' element={<Team/>}/>
-        <Route path='/clients' element={<Clients/>}/>
-        <Route path='/dashboard' element={<Dashboard/>}/>
-        <Route path='/calender' element={<Calender/>}/>
-        <Route path='/settings' element={<Settings/>}/>
-        <Route path='/register' element={<Register/>}/>
-        <Route path='/admin' element={<AdminLayout/>}>
-           
-           <Route path='admindashboard' element={<AdminDashboard/>}/>
-           <Route path='settings' element={<AdminSettings/>}/>
-           <Route path='userdetail' element={<AdminuserDetail/>}/>
-        </Route>
-      </Routes>
-    </BrowserRouter>
-   );
-}
-export default App;
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<Login />} />
 
+                {/* Project routes */}
+                <Route path="/project" element={<Projects />} />
+                <Route path="/project/:projectId" element={<Projects />} />
+
+                <Route path="/tasks" element={<Tasks />} />
+                <Route path="/Team" element={<Team />} />
+                <Route path="/clients" element={<Clients />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/calender" element={<Calender />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/register" element={<Register />} />
+
+                <Route path="/admin/login" element={<AdminLogin />} />
+
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route path="admindashboard" element={<AdminDashboard />} />
+                    <Route path="settings" element={<AdminSettings />} />
+                    <Route path="userdetail" element={<AdminuserDetail />} />
+                </Route>
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+export default App;
